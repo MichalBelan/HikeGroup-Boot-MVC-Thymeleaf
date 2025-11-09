@@ -1,0 +1,240 @@
+<html
+        xmlns:th="http://thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{layout}">
+<head>
+    <title>Events Edit</title>
+    <style>
+        .hiking-form {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #d4e6d4;
+        }
+        .form-control {
+            border: 2px solid #c3d9c3;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            padding: 12px 16px;
+        }
+        .form-control:focus {
+            border-color: #67a067;
+            box-shadow: 0 0 0 0.2rem rgba(103, 160, 103, 0.25);
+        }
+        .btn-hiking {
+            background: linear-gradient(135deg, #67a067 0%, #5a8a5a 100%);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(103, 160, 103, 0.3);
+            color: white;
+        }
+        .btn-hiking:hover {
+            background: linear-gradient(135deg, #5a8a5a 0%, #4d7d4d 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(103, 160, 103, 0.4);
+            color: white;
+        }
+        .btn-cancel {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+            color: white;
+        }
+        .btn-cancel:hover {
+            background: linear-gradient(135deg, #5a6268 0%, #494f54 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+            color: white;
+        }
+        .hiking-title {
+            color: #2d5a2d;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .form-label {
+            color: #3a6a3a;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .hiking-icon {
+            color: #67a067;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .error-message {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            padding: 8px 12px;
+            margin-top: 5px;
+        }
+        .container-hiking {
+            background: linear-gradient(135deg, #f8fdf8 0%, #ffffff 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+        }
+        .datetime-wrapper {
+            position: relative;
+        }
+        .datetime-wrapper .form-control {
+            padding-left: 45px;
+        }
+        .datetime-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #67a067;
+            font-size: 1.1rem;
+            z-index: 10;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+            color: #67a067;
+            filter: invert(37%) sepia(51%) saturate(316%) hue-rotate(75deg) brightness(95%) contrast(89%);
+        }
+    </style>
+</head>
+<body class="d-flex flex-column h-100">
+<main class="flex-shrink-0">
+    <section layout:fragment="body" class="py-5 container-hiking">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="hiking-form p-5">
+                        <div class="text-center mb-4">
+                            <i class="fas fa-edit hiking-icon"></i>
+                            <h2 class="hiking-title mb-0">Edit Event</h2>
+                            <p class="text-muted mt-2">Update your hiking adventure</p>
+                        </div>
+
+                        <form role="form" method="post" th:action="@{/events/{eventId}/edit(eventId=${event.id})}" th:object="${event}">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="name" class="form-label">
+                                            <i class="fas fa-hiking me-2"></i>Name
+                                        </label>
+                                        <input
+                                                type="text"
+                                                class="form-control form-control-lg"
+                                                id="name"
+                                                name="name"
+                                                th:field="*{name}"
+                                                placeholder="Event name">
+                                        <div th:if="${#fields.hasErrors('name')}" class="error-message text-danger mt-2">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>
+                                            <span th:errors="*{name}"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="type" class="form-label">
+                                            <i class="fas fa-tags me-2"></i>Type
+                                        </label>
+                                        <input
+                                                type="text"
+                                                class="form-control form-control-lg"
+                                                id="type"
+                                                name="type"
+                                                th:field="*{type}"
+                                                placeholder="Event type">
+                                        <div th:if="${#fields.hasErrors('type')}" class="error-message text-danger mt-2">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>
+                                            <span th:errors="*{type}"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="photoUrl" class="form-label">
+                                    <i class="fas fa-camera me-2"></i>PhotoUrl
+                                </label>
+                                <input
+                                        type="url"
+                                        class="form-control form-control-lg"
+                                        id="photoUrl"
+                                        name="photoUrl"
+                                        th:field="*{photoUrl}"
+                                        placeholder="https://example.com/event-photo.jpg">
+                                <div th:if="${#fields.hasErrors('photoUrl')}" class="error-message text-danger mt-2">
+                                    <i class="fas fa-exclamation-triangle me-1"></i>
+                                    <span th:errors="*{photoUrl}"></span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="startTime" class="form-label">
+                                            <i class="fas fa-clock me-2"></i>Start Time
+                                        </label>
+                                        <div class="datetime-wrapper">
+                                            <i class="fas fa-clock datetime-icon"></i>
+                                            <input
+                                                    type="datetime-local"
+                                                    class="form-control form-control-lg"
+                                                    id="startTime"
+                                                    name="startTime"
+                                                    th:field="*{startTime}"
+                                                    placeholder="Start Time">
+                                        </div>
+                                        <div th:if="${#fields.hasErrors('startTime')}" class="error-message text-danger mt-2">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>
+                                            <span th:errors="*{startTime}"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="endTime" class="form-label">
+                                            <i class="fas fa-clock me-2"></i>End Time
+                                        </label>
+                                        <div class="datetime-wrapper">
+                                            <i class="fas fa-clock datetime-icon"></i>
+                                            <input
+                                                    type="datetime-local"
+                                                    class="form-control form-control-lg"
+                                                    id="endTime"
+                                                    name="endTime"
+                                                    th:field="*{endTime}"
+                                                    placeholder="End Time">
+                                        </div>
+                                        <div th:if="${#fields.hasErrors('endTime')}" class="error-message text-danger mt-2">
+                                            <i class="fas fa-exclamation-triangle me-1"></i>
+                                            <span th:errors="*{endTime}"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-5">
+                                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                                    <button type="submit" class="btn btn-hiking btn-lg me-md-2">
+                                        <i class="fas fa-save me-2"></i>Update Event
+                                    </button>
+                                    <a th:href="@{/events/{eventId}(eventId=${event.id})}" class="btn btn-cancel btn-lg">
+                                        <i class="fas fa-times me-2"></i>Cancel
+                                    </a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

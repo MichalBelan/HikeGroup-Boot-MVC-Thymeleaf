@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Home</title>
+</head>
+
+<section layout:fragment="body">
+    <style>
+        :root {
+            --forest-green: #1a4d3a;
+            --sage-green: #7ba59b;
+            --mountain-blue: #a8c5c1;
+            --earth-brown: #8b4513;
+            --light-sage: #e8f1ef;
+            --cream: #f5f3f0;
+            --trail-brown: #d2b48c;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 75vh;
+            background: linear-gradient(
+                rgba(26, 77, 58, 0.7),
+                rgba(123, 165, 155, 0.5)
+            ),
+            url('https://images.unsplash.com/photo-1549575810-c24b0d89c5b8?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: var(--cream);
+            max-width: 700px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero .btn-adventure {
+            background: linear-gradient(135deg, var(--earth-brown) 0%, #cd853f 100%);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.4);
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .hero .btn-adventure:hover {
+            background: linear-gradient(135deg, #cd853f 0%, var(--earth-brown) 100%);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(139, 69, 19, 0.6);
+            color: white;
+        }
+
+        .search-section {
+            background: linear-gradient(135deg, var(--light-sage) 0%, var(--cream) 100%);
+            padding: 3rem 0;
+            border-top: 4px solid var(--sage-green);
+            border-bottom: 4px solid var(--sage-green);
+        }
+
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(26, 77, 58, 0.15);
+            border: 2px solid var(--mountain-blue);
+        }
+
+        .search-title {
+            text-align: center;
+            color: var(--forest-green);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-subtitle {
+            text-align: center;
+            color: var(--sage-green);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .input-group {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(26, 77, 58, 0.1);
+        }
+
+        .input-group .form-control {
+            border: 3px solid var(--mountain-blue);
+            border-right: none;
+            padding: 1rem 1.5rem;
+            font-size: 1.1rem;
+            background-color: var(--cream);
+            transition: all 0.3s ease;
+        }
+
+        .input-group .form-control:focus {
+            border-color: var(--sage-green);
+            box-shadow: none;
+            background-color: white;
+        }
+
+        .input-group .btn {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--sage-green) 100%);
+            border: 3px solid var(--mountain-blue);
+            border-left: none;
+            color: white;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group .btn:hover {
+            background: linear-gradient(135deg, var(--sage-green) 0%, var(--forest-green) 100%);
+            transform: translateY(-2px);
+        }
+
+        .mountain-decoration {
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--sage-green);
+            font-size: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .search-container {
+                margin: 0 1rem;
+                padding: 1.5rem;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .input-group .form-control,
+            .input-group .btn {
+                border-radius: 12px !important;
+                border: 3px solid var(--mountain-blue) !important;
+            }
+
+            .input-group .btn {
+                margin-top: 1rem;
+            }
+        }
+    </style>
+
+    <div class="hero">
+        <div class="container">
+            <div class="col-lg-8 hero-content">
+                <h1>
+                    <i class="bi bi-mountains me-3"></i>
+                    Meet up and connect with hikers near you.
+                </h1>
+                <p>
+                    <i class="bi bi-compass me-2"></i>
+                    A community of hikers, passionate about mountains, nature, and outdoor life. Ready to find your next trail buddy?
+                </p>
+                <a th:href="@{/clubs}" class="btn btn-adventure">
+                    <i class="bi bi-backpack me-2"></i>
+                    Start hiking together
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <div class="mountain-decoration">
+                    <i class="bi bi-signpost-2"></i>
+                </div>
+
+                <h2 class="search-title">
+                    <i class="bi bi-geo-alt me-2"></i>
+                    Find Your Perfect Trail
+                </h2>
+
+                <p class="search-subtitle">
+                    Search for hiking clubs, mountain trails, and outdoor adventures in your area
+                </p>
+
+                <form th:action="@{/search}" method="get">
+                    <div class="input-group">
+                        <input class="form-control"
+                               name="search"
+                               placeholder="🏔️ Search by location, trail, or group name..." />
+                        <button class="btn" type="submit">
+                            <i class="bi bi-search me-2"></i>Explore Trails
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+</html>
