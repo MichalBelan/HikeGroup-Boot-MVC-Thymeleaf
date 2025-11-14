@@ -105,7 +105,7 @@ public class EventController {
         event.setId(eventId);
         event.setClub(eventDto.getClub());
         eventService.updateEvent(event);
-        return "redirect:/events";
+        return "redirect:/events/" + eventId;
     }
 
     @GetMapping("/events/{eventId}/delete")

@@ -5,6 +5,21 @@
 <head>
     <title>Events Create</title>
     <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex: 1 0 auto;
+        }
+        footer {
+            position: static !important;
+            margin-top: auto;
+        }
         .hiking-form {
             background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
             border-radius: 15px;
@@ -62,15 +77,11 @@
             padding: 40px 0;
         }
 
-        /* Zabezpečenie správneho rozloženia pre footer */
-        main {
-            min-height: calc(100vh - 120px);
-            padding-bottom: 80px;
-        }
+
     </style>
 </head>
-<body class="d-flex flex-column h-100">
-<main class="flex-shrink-0">
+<body>
+<main>
     <section layout:fragment="body" class="py-5 container-hiking">
         <div class="container">
             <div class="row justify-content-center">
