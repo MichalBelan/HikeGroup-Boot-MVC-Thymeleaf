@@ -35,6 +35,9 @@ public class EventDto {
     @NotEmpty(message = "Photo URL must not be empty")
     private String photoUrl;
 
+    private String elevationData;
+
+
     private LocalDateTime createdOn;
     private LocalDateTime updatedOn;
     private Club club;

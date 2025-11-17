@@ -58,7 +58,6 @@ public class ClubController {
         UserEntity user = new UserEntity();
         ClubDto clubDto = clubService.findClubById(clubId);
 
-        // Získať eventy s pagináciou
         Page<EventDto> eventsPage = eventService.findEventsByClubId(clubId, eventPage, 2);
 
         String username = SecurityUtil.getSessionUser();

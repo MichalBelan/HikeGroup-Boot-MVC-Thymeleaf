@@ -179,6 +179,24 @@
                                 </div>
                             </div>
 
+                            <div class="mb-3">
+                                <label for="elevationData" class="form-label">
+                                    <i class="fas fa-chart-area me-2"></i>Elevation Profile
+                                </label>
+                                <textarea
+                                        class="form-control"
+                                        id="elevationData"
+                                        name="elevationData"
+                                        th:field="*{elevationData}"
+                                        rows="3"
+                                        placeholder="100,150,280,420,380,350,200">
+                                </textarea>
+                                <small class="form-text text-muted">
+                                    Zadajte výšky oddelené čiarkami (napr: 100,150,280,420,380)
+                                </small>
+                            </div>
+
+
                             <div class="text-center mt-4">
                                 <button type="submit" class="btn btn-hiking btn-lg text-white">
                                     <i class="fas fa-plus-circle me-2"></i>Create Event

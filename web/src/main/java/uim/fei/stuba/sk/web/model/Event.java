@@ -28,6 +28,9 @@ public class Event {
     private LocalDateTime createdOn;
     @UpdateTimestamp
     private LocalDateTime updatedOn;
+    @Column(columnDefinition = "TEXT")
+    private String elevationData;
+
 
     @ManyToOne
     @JoinColumn(name = "club_id",nullable = false)

@@ -15,7 +15,6 @@ import uim.fei.stuba.sk.web.service.ClubService;
 import uim.fei.stuba.sk.web.service.EventService;
 import uim.fei.stuba.sk.web.service.UserService;
 
-import java.util.List;
 
 @Controller
 public class EventController {
@@ -50,19 +49,50 @@ public class EventController {
     }
 
     @GetMapping("/events/{eventId}")
-    public String viewEvent(@PathVariable("eventId")Long eventId, Model model) {
+    public String viewEvent(@PathVariable("eventId") Long eventId, Model model) {
         UserEntity user = new UserEntity();
         EventDto eventDto = eventService.findByEventId(eventId);
         String username = SecurityUtil.getSessionUser();
-        if(username != null) {
+
+        if (username != null) {
             user = userService.findByUsername(username);
             model.addAttribute("user", user);
         }
+
+        // Výpočet maxElevation pre graf
+        Double maxElevation = null;
+        String elevationData = eventDto.getElevationData();
+
+        if (elevationData != null && !elevationData.trim().isEmpty()) {
+            try {
+                String[] elevations = elevationData.split(",");
+                double max = 0;
+                for (String elevation : elevations) {
+                    try {
+                        double val = Double.parseDouble(elevation.trim());
+                        if (val > max) {
+                            max = val;
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid elevation value: " + elevation);
+                    }
+                }
+                if (max > 0) {
+                    maxElevation = max;
+                }
+            } catch (Exception e) {
+                System.out.println("Error processing elevation data: " + e.getMessage());
+            }
+        }
+
+        model.addAttribute("maxElevation", maxElevation);
         model.addAttribute("club", eventDto.getClub());
         model.addAttribute("user", user);
         model.addAttribute("event", eventDto);
+
         return "events-detail";
     }
+
 
     @GetMapping("/events/{clubId}/new")
     public String createEventForm(@PathVariable("clubId") Long clubId, Model model) {

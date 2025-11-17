@@ -15,6 +15,7 @@ public class EventMapper {
                 .createdOn(eventDto.getCreatedOn())
                 .updatedOn(eventDto.getUpdatedOn())
                 .club(eventDto.getClub())
+                .elevationData(eventDto.getElevationData())
                 .build();
     }
 
@@ -29,6 +30,7 @@ public class EventMapper {
                 .createdOn(event.getCreatedOn())
                 .updatedOn(event.getUpdatedOn())
                 .club(event.getClub())
+                .elevationData(event.getElevationData())
                 .build();
     }
 }
