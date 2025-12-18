@@ -51,7 +51,7 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/login")               // GET zobrazí templates/login.html
                         .loginProcessingUrl("/login")      // POST spracuje Spring Security
-                        .defaultSuccessUrl("/clubs", true) // po úspechu vždy na /clubs
+                        .defaultSuccessUrl("/", true) // po úspechu vždy na /clubs
                         .failureUrl("/login?error=true")
                         .permitAll()
                 )

@@ -252,7 +252,7 @@
           <div class="card-body about-section">
             <div class="small text-muted mb-3">
               <i class="fas fa-calendar-alt me-2"></i>
-              <span th:text="${club.createdOn}"></span>
+              <span th:text="${#temporals.format(club.createdOn, 'dd.MM.yyyy')}"></span>
             </div>
             <h2 class="card-title mb-4">
               <i class="fas fa-info-circle me-2 text-hiking"></i>
@@ -286,7 +286,7 @@
               <div class="card-body">
                 <div class="small text-muted mb-2">
                   <i class="fas fa-calendar me-1"></i>
-                  <span th:text="${event.startTime}"></span>
+                  <span th:text="${#temporals.format(event.startTime, 'dd.MM.yyyy')}"></span>
                 </div>
                 <h4 th:text="${event.name}" class="card-title text-hiking"></h4>
                 <p class="card-text text-muted">Join us for an amazing hiking adventure in beautiful nature.</p>

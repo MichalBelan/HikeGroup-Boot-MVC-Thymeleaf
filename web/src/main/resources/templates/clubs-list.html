@@ -237,7 +237,7 @@
                                     <h3 class="club-title mb-3">
                                         <a th:text="${club.title}"
                                            th:href="@{/clubs/{clubId}(clubId=${club.id})}"
-                                           class="club-title stretched-link">Project name</a>
+                                           class="club-title">Project name</a>
                                     </h3>
                                     <p class="card-text text-muted mb-4 flex-grow-1"
                                        th:text="${#strings.abbreviate(club.content, 120)}">

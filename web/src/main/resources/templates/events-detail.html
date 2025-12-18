@@ -354,7 +354,7 @@
                     <div class="card-body event-detail-section">
                         <div class="small text-muted mb-3">
                             <i class="fas fa-calendar-alt me-2"></i>
-                            <span th:text="${event.createdOn}"></span>
+<!--                            <span th:text="${#temporals.format(event.createdOn, 'dd.MM.yyyy')}"></span>-->
                         </div>
 
                         <div class="event-info-box">
@@ -362,14 +362,14 @@
                                 <i class="fas fa-clock event-info-icon"></i>
                                 <div>
                                     <strong>Start Time:</strong>
-                                    <span th:text="${event.startTime}"></span>
+                                    <span th:text="${#temporals.format(event.startTime, 'dd.MM.yyyy HH:mm')}"></span>
                                 </div>
                             </div>
                             <div class="event-info-item">
                                 <i class="fas fa-clock event-info-icon"></i>
                                 <div>
                                     <strong>End Time:</strong>
-                                    <span th:text="${event.endTime}"></span>
+                                    <span th:text="${#temporals.format(event.endTime, 'dd.MM.yyyy HH:mm')}"></span>
                                 </div>
                             </div>
                             <div class="event-info-item">
