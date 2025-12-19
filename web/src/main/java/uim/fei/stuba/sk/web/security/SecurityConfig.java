@@ -42,16 +42,24 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/", "/home",
                                 "/login",
-                                "/register", "/register/**",     // ← povolená registrácia vrátane POST /register/save
+                                "/register", "/register/**",
                                 "/css/**", "/js/**", "/images/**", "/webjars/**",
                                 "/error"
                         ).permitAll()
+                        .requestMatchers("/admin/**").hasRole("ADMIN") // Spring automaticky pridá ROLE_ prefix
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                        .loginPage("/login")               // GET zobrazí templates/login.html
-                        .loginProcessingUrl("/login")      // POST spracuje Spring Security
-                        .defaultSuccessUrl("/", true) // po úspechu vždy na /clubs
+                        .loginPage("/login")
+                        .loginProcessingUrl("/login")
+                        .successHandler((request, response, authentication) -> {
+                            if (authentication.getAuthorities().stream()
+                                    .anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"))) {
+                                response.sendRedirect("/admin/dashboard");
+                            } else {
+                                response.sendRedirect("/");
+                            }
+                        })
                         .failureUrl("/login?error=true")
                         .permitAll()
                 )
@@ -66,4 +74,7 @@ public class SecurityConfig {
 
         return http.build();
     }
+
+
+
 }

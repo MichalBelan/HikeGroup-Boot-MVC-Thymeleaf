@@ -16,4 +16,7 @@ public interface EventService {
     void deleteEvent(Long eventId);
     List<EventDto> searchEvents(String query);
 
+
+
+
 }

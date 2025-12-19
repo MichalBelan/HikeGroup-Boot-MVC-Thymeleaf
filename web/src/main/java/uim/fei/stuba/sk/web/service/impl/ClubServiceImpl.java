@@ -84,4 +84,12 @@ public class ClubServiceImpl implements ClubService {
     }
 
 
+
+    @Override
+    public void deleteClub(Long id) {
+        clubRepository.deleteById(id);
+    }
+
+
+
 }
