@@ -28,7 +28,6 @@ public class AdminController {
         return "admin/dashboard";
     }
 
-    // Club Management
     @GetMapping("/clubs")
     public String clubsManagement(Model model) {
         model.addAttribute("clubs", clubService.findAllClubs());
@@ -41,7 +40,6 @@ public class AdminController {
         return "redirect:/admin/clubs?success";
     }
 
-    // Event Management
     @GetMapping("/events")
     public String eventsManagement(Model model) {
         model.addAttribute("events", eventService.findAllEvents());
@@ -54,7 +52,6 @@ public class AdminController {
         return "redirect:/admin/events?success";
     }
 
-    // Club-Event Overview
     @GetMapping("/overview")
     public String clubEventOverview(Model model) {
         model.addAttribute("clubs", clubService.findAllClubs());

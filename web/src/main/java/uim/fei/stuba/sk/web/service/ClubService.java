@@ -15,8 +15,6 @@ public interface ClubService {
     void delete(Long clubId);
     List<ClubDto> searchClubs(String query);
     Page<ClubDto> findAllClubs(int page, int size);
-
-
     void deleteClub(Long id);
 
 }

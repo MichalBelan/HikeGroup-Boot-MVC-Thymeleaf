@@ -83,8 +83,6 @@ public class ClubServiceImpl implements ClubService {
         return clubsPage.map(club -> mapToClubDto(club));
     }
 
-
-
     @Override
     public void deleteClub(Long id) {
         clubRepository.deleteById(id);

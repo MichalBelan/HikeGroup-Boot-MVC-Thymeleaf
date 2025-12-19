@@ -272,12 +272,12 @@
                 <nav th:if="${totalPages > 1}" aria-label="Pagination" class="mt-5">
                     <hr class="my-4" style="border-color: #d0e7d0;" />
                     <ul class="pagination justify-content-center">
-                        <!-- Previous -->
-                        <li class="page-item" th:class="${!hasPrevious} ? 'page-item disabled' : 'page-item'">
+                        <!-- Newer (First Page) -->
+                        <li class="page-item" th:class="${currentPage == 0} ? 'page-item disabled' : 'page-item'">
                             <a class="page-link"
-                               th:href="${hasPrevious} ? @{/clubs(page=${currentPage - 1})} : '#'"
+                               th:href="${currentPage == 0} ? '#' : @{/clubs(page=0)}"
                                tabindex="-1"
-                               th:attr="aria-disabled=${!hasPrevious} ? 'true' : 'false'">
+                               th:attr="aria-disabled=${currentPage == 0} ? 'true' : 'false'">
                                 Newer
                             </a>
                         </li>
@@ -303,11 +303,11 @@
                                th:text="${totalPages}">Last</a>
                         </li>
 
-                        <!-- Next -->
-                        <li class="page-item" th:class="${!hasNext} ? 'page-item disabled' : 'page-item'">
+                        <!-- Older (Last Page) -->
+                        <li class="page-item" th:class="${currentPage == totalPages - 1} ? 'page-item disabled' : 'page-item'">
                             <a class="page-link"
-                               th:href="${hasNext} ? @{/clubs(page=${currentPage + 1})} : '#'"
-                               th:attr="aria-disabled=${!hasNext} ? 'true' : 'false'">
+                               th:href="${currentPage == totalPages - 1} ? '#' : @{/clubs(page=${totalPages - 1})}"
+                               th:attr="aria-disabled=${currentPage == totalPages - 1} ? 'true' : 'false'">
                                 Older
                             </a>
                         </li>
